@@ -1,0 +1,14 @@
+:root{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#263b36;background:#f2f2eb;font-size:16px;line-height:1.5}
+*{box-sizing:border-box} body{margin:0} [hidden]{display:none!important}
+main{max-width:560px;margin:auto;padding:24px 18px 32px} header{display:flex;align-items:center;gap:10px;margin-bottom:32px;font-size:17px;font-weight:650;color:#405c50} header .quiet{margin-left:auto}
+.brand-mark{font-size:25px;line-height:1;color:#8d615d}
+h1{font-size:28px;letter-spacing:-.04em;line-height:1.2;margin:5px 0 20px} h2{font-size:16px;margin:0} p{margin:0}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.heading h1{margin:0 0 16px}
+.panel,.status-card{border:1px solid #dedfd5;background:#fffefa;border-radius:21px;padding:22px;margin-bottom:12px}
+.partner{background:#f8e9e2;border-color:#eddbd2}.self{background:#e5ede4;border-color:#d5e1d3}
+.person{display:flex;align-items:center;gap:12px;margin-bottom:14px}.avatar{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#fff8;color:#42594d;font-weight:650;font-size:19px}
+.timestamp,.expiry,footer,.eyebrow{font-size:13px;color:#62746b}.state{font-size:24px;font-weight:650;letter-spacing:-.025em;overflow-wrap:anywhere}.state[data-kind=available],.state[data-kind=chat]{color:#2e694a}.state[data-kind=busy],.state[data-kind=studying]{color:#815b20}.state[data-kind=resting],.state[data-kind=unknown]{color:#66636f}.note{overflow-wrap:anywhere;margin:4px 0}
+form{display:grid;gap:8px}label{font-size:13px;color:#54675d;margin-top:5px}button,input,select{font:inherit;border-radius:10px;padding:10px 12px}input,select{border:1px solid #cdd6cc;background:#fff;color:#263b36;width:100%;min-width:0}
+button{cursor:pointer;border:1px solid #d0d8ce;background:#fffc;color:#314f40;min-height:42px;font-weight:550}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #97ab91;outline-offset:2px}button:disabled{opacity:.6;cursor:wait}.primary{background:#3c654e;color:white;border-color:#3c654e;margin-top:8px}.quiet{background:transparent;border:0;padding:6px 8px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.choices button{padding:8px 4px}.choices button[aria-pressed=true]{background:#dcebdc;border-color:#5a8665;color:#224b33}
+#save-message,#login-message{font-size:13px;color:#8d4943;margin-top:8px}footer{margin:14px 3px;min-height:20px}.eyebrow{margin-bottom:8px}
+@media(max-width:360px){main{padding:16px 10px}.panel,.status-card{padding:15px}h1{font-size:24px}.state{font-size:20px}}
