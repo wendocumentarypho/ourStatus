@@ -1,53 +1,107 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Story & Luna</title><link rel="stylesheet" href="/static/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story &amp; Luna</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/duration-wheel.js"></script>
   <script defer src="/static/app.js"></script>
 </head>
 <body>
   <main>
-    <header><span class="brand-mark">♡</span><span>Story & Luna</span><button id="logout" class="quiet" hidden>退出</button></header>
-    <section id="login" class="panel">
-      <p class="eyebrow">两个人的小空间</p><h1>今天，方便聊聊吗？</h1>
+    <header class="site-header">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♡</span>Story &amp; Luna</div>
+      <button id="logout" class="quiet" type="button" hidden>退出</button>
+    </header>
+    <section id="login" class="panel login">
+      <h1>今天，方便聊聊吗？</h1>
       <form id="login-form">
         <label for="username">我是</label>
-        <select id="username"><option>Story</option><option>Luna</option></select>
-        <label for="password">密码</label><input id="password" type="password" autocomplete="current-password" required maxlength="256">
+        <select id="username" autocomplete="username"><option>Story</option><option>Luna</option></select>
+        <label for="password">密码</label>
+        <input id="password" type="password" autocomplete="current-password" required maxlength="256">
         <button type="submit" class="primary">进入我们的空间</button>
       </form>
-      <p id="login-message" role="status"></p>
+      <p id="login-message" class="message" role="status"></p>
     </section>
     <section id="dashboard" hidden>
-      <div class="heading"><h1>我们的状态</h1><button id="refresh" class="quiet">↻ 刷新</button></div>
-      <article id="partner" class="status-card partner">
-        <div class="person"><span class="avatar"></span><div><h2></h2><p class="timestamp"></p></div></div>
-        <div class="state"></div><p class="note"></p><p class="expiry"></p>
-      </article>
-      <article id="me" class="status-card self">
-        <div class="person"><span class="avatar"></span><div><h2></h2><p class="timestamp"></p></div></div>
-        <div class="state"></div><p class="note"></p><p class="expiry"></p>
-      </article>
-      <section class="panel editor">
-        <h2>设置我的状态</h2>
-        <form id="status-form">
-          <div class="choices" id="choices" role="group" aria-label="状态">
-            <button type="button" data-kind="available">有空</button>
-            <button type="button" data-kind="studying">学习中</button>
-            <button type="button" data-kind="busy">忙碌</button>
-            <button type="button" data-kind="resting">休息中</button>
-            <button type="button" data-kind="chat">想聊天</button>
-            <button type="button" data-kind="unknown">未设置</button>
+      <div class="heading">
+        <h1>此刻的我们</h1>
+        <button id="refresh" class="quiet refresh" type="button"><span aria-hidden="true">↻</span> 刷新</button>
+      </div>
+      <div class="dashboard-grid">
+        <article id="partner" class="status-card partner" aria-labelledby="partner-name">
+          <div class="card-header">
+            <div class="person">
+              <span class="avatar" aria-hidden="true"></span>
+              <div><h2 id="partner-name"></h2><p class="timestamp"></p></div>
+            </div>
           </div>
-          <label for="duration">预计结束</label>
-          <select id="duration"><option value="0">不设置</option><option value="30">30 分钟后</option><option value="60">1 小时后</option><option value="120">2 小时后</option><option value="custom">自定义时间</option></select>
-          <input id="custom-time" type="datetime-local" aria-label="自定义结束时间" hidden>
-          <label for="note">备注</label><input id="note" maxlength="80" placeholder="例如：写完报告就来找你">
-          <button type="submit" class="primary">同步状态</button>
-        </form>
-        <p id="save-message" role="status"></p>
-      </section>
-      <footer id="sync-message" role="status"></footer>
+          <div class="state"><span class="state-icon" aria-hidden="true"></span><span class="state-label"></span></div>
+          <p class="note" hidden></p>
+          <div class="expiry" hidden>
+            <div><span class="meta-label">预计结束</span><time class="end-time"></time></div>
+            <div><span class="meta-label">剩余时间</span><strong class="remaining"></strong></div>
+          </div>
+        </article>
+        <div class="my-column">
+          <article id="me" class="status-card self" aria-labelledby="me-name">
+            <div class="card-header">
+              <div class="person">
+                <span class="avatar" aria-hidden="true"></span>
+                <div><h2 id="me-name"></h2><p class="timestamp"></p></div>
+              </div>
+              <button id="edit" class="quiet" type="button" aria-controls="editor" aria-expanded="false">编辑状态</button>
+            </div>
+            <div class="state"><span class="state-icon" aria-hidden="true"></span><span class="state-label"></span></div>
+            <p class="note" hidden></p>
+            <div class="expiry" hidden>
+              <div><span class="meta-label">预计结束</span><time class="end-time"></time></div>
+              <div><span class="meta-label">剩余时间</span><strong class="remaining"></strong></div>
+            </div>
+          </article>
+          <section class="panel quick" aria-labelledby="quick-title">
+            <h2 id="quick-title">快捷选状态</h2>
+            <div class="choices" id="quick-choices" role="group" aria-labelledby="quick-title"></div>
+          </section>
+          <section id="editor" class="panel editor" aria-labelledby="editor-title" hidden>
+            <h2 id="editor-title" tabindex="-1">更新我的状态</h2>
+            <form id="status-form">
+              <fieldset id="draft-controls">
+                <fieldset>
+                  <legend>状态</legend>
+                  <div class="choices" id="choices"></div>
+                </fieldset>
+                <fieldset class="duration">
+                  <legend>预计持续时间</legend>
+                  <div class="time-modes">
+                    <label id="keep-time" hidden><input type="radio" name="time-mode" value="keep"> 保留原截止时间</label>
+                    <label><input type="radio" name="time-mode" value="none"> 不设置时间</label>
+                    <label><input type="radio" name="time-mode" value="new"> 重新设置时长</label>
+                  </div>
+                  <p id="time-hint" class="hint" hidden></p>
+                  <div id="duration-editor" hidden>
+                    <div id="wheels" class="wheels" role="group" aria-label="持续时分秒"></div>
+                    <div class="wheel-actions">
+                      <p class="hint">滚动选择或输入数字</p>
+                      <button type="button" class="quiet" id="reset-duration">重置</button>
+                    </div>
+                  </div>
+                </fieldset>
+                <label for="note">备注 <span class="hint">选填</span></label>
+                <input id="note" maxlength="80" placeholder="例如：写完报告就来找你">
+                <div class="editor-actions">
+                  <button type="button" class="quiet" id="cancel">取消</button>
+                  <button type="submit" class="primary" id="save">保存并发布</button>
+                </div>
+              </fieldset>
+            </form>
+          </section>
+          <p id="save-message" class="message" role="status"></p>
+        </div>
+      </div>
+      <footer class="sync" id="sync-message" role="status"></footer>
     </section>
   </main>
 </body>
